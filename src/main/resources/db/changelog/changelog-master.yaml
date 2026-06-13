@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: dilyara
+      changes:
+        - createTable:
+            tableName: orders
+            columns:
+              - column: { name: id, type: UUID, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: customer_name, type: "VARCHAR(255)", constraints: { nullable: false } }
+              - column: { name: order_date, type: TIMESTAMP, constraints: { nullable: false } }
+              - column: { name: status, type: "VARCHAR(50)", constraints: { nullable: false } }
+        - createIndex:
+            indexName: idx_order_status
+            tableName: orders
+            columns:
+              - column: { name: status }
+        - createTable:
+            tableName: order_items
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: order_id, type: UUID, constraints: { nullable: false } }
+              - column: { name: product_name, type: "VARCHAR(255)", constraints: { nullable: false } }
+              - column: { name: quantity, type: INT, constraints: { nullable: false } }
+              - column: { name: price, type: "DECIMAL(19, 2)", constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: order_items
+            baseColumnNames: order_id
+            constraintName: fk_order_items_order
+            referencedTableName: orders
+            referencedColumnNames: id
